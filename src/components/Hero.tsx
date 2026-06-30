@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Particles from "./Particles";
+import MagneticButton from "./MagneticButton";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function Hero() {
@@ -26,7 +27,7 @@ export default function Hero() {
           <div className="absolute inset-0 rounded-full bg-linear-to-br from-accent to-blue-400 blur-md opacity-40" />
           <div className="relative w-full h-full rounded-full border border-border bg-surface overflow-hidden flex items-center justify-center">
             {/* Replace this with <Image src="/profile.jpg" ... /> when ready */}
-            <span className="text-4xl font-bold text-transparent bg-clip-text bg-linear-to-br from-accent to-accent-light">
+            <span className="text-4xl font-bold text-gradient-animated">
               PS
             </span>
           </div>
@@ -52,9 +53,7 @@ export default function Hero() {
         >
           {t.hero.title1}
           <br />
-          <span className="text-transparent bg-clip-text bg-linear-to-r from-accent to-accent-light">
-            {t.hero.title2}
-          </span>
+          <span className="text-gradient-animated">{t.hero.title2}</span>
         </motion.h1>
 
         <motion.p
@@ -72,21 +71,25 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.7 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <a
-            href="#projects"
-            className="group relative px-8 py-3.5 bg-accent text-white font-medium rounded-full overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.3)]"
-          >
-            <span className="relative z-10">{t.hero.viewProjects}</span>
-            <div className="absolute inset-0 bg-linear-to-r from-accent to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          </a>
-          <a
-            href="https://canva.link/tfew7in5dkw0ail"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-8 py-3.5 border border-border text-foreground font-medium rounded-full hover:bg-surface hover:border-muted transition-all duration-300"
-          >
-            {t.hero.downloadResume}
-          </a>
+          <MagneticButton>
+            <a
+              href="#projects"
+              className="group relative inline-block px-8 py-3.5 bg-accent text-white font-medium rounded-full overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.4)]"
+            >
+              <span className="relative z-10">{t.hero.viewProjects}</span>
+              <div className="absolute inset-0 bg-linear-to-r from-accent to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            </a>
+          </MagneticButton>
+          <MagneticButton>
+            <a
+              href="https://canva.link/tfew7in5dkw0ail"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block px-8 py-3.5 border border-border text-foreground font-medium rounded-full hover:bg-surface hover:border-muted transition-all duration-300"
+            >
+              {t.hero.downloadResume}
+            </a>
+          </MagneticButton>
         </motion.div>
 
         {/* Scroll indicator */}
@@ -95,6 +98,7 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5 }}
           className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          aria-hidden="true"
         >
           <motion.div
             animate={{ y: [0, 8, 0] }}

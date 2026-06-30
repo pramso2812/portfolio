@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
+import TiltCard from "./TiltCard";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const projects = [
@@ -80,14 +81,14 @@ export default function Projects() {
               transition={{ duration: 0.6, delay: index * 0.15 }}
               onHoverStart={() => setActiveProject(index)}
               onHoverEnd={() => setActiveProject(null)}
-              className="group relative p-8 rounded-2xl border border-border bg-surface/30 backdrop-blur-sm hover:border-accent/30 transition-all duration-500 overflow-hidden"
             >
-              {/* Background gradient on hover */}
-              <div
-                className={`absolute inset-0 bg-linear-to-br ${project.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
-              />
+              <TiltCard className="group relative h-full p-8 rounded-2xl border border-border bg-surface/30 backdrop-blur-sm hover:border-accent/30 transition-all duration-500 overflow-hidden">
+                {/* Background gradient on hover */}
+                <div
+                  className={`absolute inset-0 bg-linear-to-br ${project.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+                />
 
-              <div className="relative z-10">
+                <div className="relative z-10" style={{ transform: "translateZ(40px)" }}>
                 {/* Preview placeholder */}
                 <div className="w-full h-40 rounded-xl bg-linear-to-br from-surface-light to-surface mb-6 border border-border/50 flex items-center justify-center overflow-hidden">
                   <motion.div
@@ -151,6 +152,7 @@ export default function Projects() {
                   ))}
                 </div>
               </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>
