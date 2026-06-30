@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/i18n/LanguageContext";
+import { ToastProvider } from "@/components/Toast";
 import Spotlight from "@/components/Spotlight";
 import ScrollProgress from "@/components/ScrollProgress";
+import Preloader from "@/components/Preloader";
+import CustomCursor from "@/components/CustomCursor";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -48,9 +52,14 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <LanguageProvider>
-          <Spotlight />
-          <ScrollProgress />
-          {children}
+          <ToastProvider>
+            <Preloader />
+            <SmoothScroll />
+            <CustomCursor />
+            <Spotlight />
+            <ScrollProgress />
+            {children}
+          </ToastProvider>
         </LanguageProvider>
       </body>
     </html>

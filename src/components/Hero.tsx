@@ -1,20 +1,52 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import Particles from "./Particles";
+import Parallax from "./Parallax";
 import MagneticButton from "./MagneticButton";
 import { useLanguage } from "@/i18n/LanguageContext";
 
+const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
+
 export default function Hero() {
   const { t } = useLanguage();
+  const [show3D, setShow3D] = useState(false);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+    const wideEnough = window.innerWidth >= 768;
+    // Avoid the WebGL scene on low-memory devices when the hint is available.
+    const memory = (navigator as Navigator & { deviceMemory?: number })
+      .deviceMemory;
+    const enoughMemory = memory === undefined || memory >= 4;
+
+    if (reduceMotion || !isFinePointer || !wideEnough || !enoughMemory) return;
+    setShow3D(true);
+  }, []);
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <Particles />
 
-      {/* Gradient orbs */}
-      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-accent/10 rounded-full blur-[128px]" />
-      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-accent/5 rounded-full blur-[128px]" />
+      {/* 3D focal object */}
+      {show3D && (
+        <div className="absolute inset-0 z-0 opacity-70" aria-hidden="true">
+          <HeroScene />
+        </div>
+      )}
+
+      {/* Gradient orbs (parallax) */}
+      <Parallax offset={120} className="absolute top-1/4 -left-32 z-0">
+        <div className="w-96 h-96 bg-accent/10 rounded-full blur-[128px]" />
+      </Parallax>
+      <Parallax offset={-120} className="absolute bottom-1/4 -right-32 z-0">
+        <div className="w-96 h-96 bg-accent/5 rounded-full blur-[128px]" />
+      </Parallax>
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-24">
         {/* Profile image placeholder */}

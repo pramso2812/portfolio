@@ -127,6 +127,9 @@ export const translations = {
       message: "Message",
       messagePlaceholder: "Tell me about your project...",
       send: "Send Message",
+      sending: "Sending...",
+      successToast: "Message sent! I'll get back to you soon.",
+      errorToast: "Couldn't send your message. Please try again.",
       intro:
         "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out through any of these channels.",
     },
@@ -260,6 +263,9 @@ export const translations = {
       message: "ข้อความ",
       messagePlaceholder: "เล่าเกี่ยวกับโปรเจกต์ของคุณ...",
       send: "ส่งข้อความ",
+      sending: "กำลังส่ง...",
+      successToast: "ส่งข้อความแล้ว! เดี๋ยวผมติดต่อกลับนะครับ",
+      errorToast: "ส่งข้อความไม่สำเร็จ กรุณาลองใหม่อีกครั้ง",
       intro:
         "ผมยินดีพูดคุยเกี่ยวกับโปรเจกต์ใหม่ ไอเดียสร้างสรรค์ หรือโอกาสที่จะได้เป็นส่วนหนึ่งของวิสัยทัศน์ของคุณ ติดต่อผมได้ทุกช่องทางเหล่านี้",
     },
